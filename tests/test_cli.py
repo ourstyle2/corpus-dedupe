@@ -42,6 +42,17 @@ class CliTest(unittest.TestCase):
                 main([str(root), '--threshold', '0'])
             self.assertEqual(caught.exception.code, 2)
 
+    def test_quiet_suppresses_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'corpus'
+            root.mkdir()
+            (root / 'a.txt').write_text('quiet words here', encoding='utf-8')
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main([str(root), '--quiet'])
+            self.assertEqual(code, 0)
+            self.assertEqual(output.getvalue(), '')
+
 
 if __name__ == '__main__':
     unittest.main()
