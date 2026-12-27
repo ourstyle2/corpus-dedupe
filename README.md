@@ -24,7 +24,7 @@ The command prints a short summary. Add `--json report.json` to save the duplica
 | `--quiet` | off | Do not print the text summary. |
 | `-h`, `--help` | | Show the built-in help text. |
 
-Only `.txt` and `.md` files are read. Blank-line separated blocks become paragraphs. A paragraph with no words is skipped.
+Only `.txt` and `.md` files are read. Blank-line separated blocks become paragraphs. A paragraph with no words is skipped. The `--write-dir` option mirrors relative paths and only writes files that have at least one kept paragraph.
 
 ## Sample input
 
